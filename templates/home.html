@@ -1,0 +1,284 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student management system</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+
+</head>
+<body class="home-page">
+
+    {% include 'nav.html' %}
+    <div class="welcome-section">
+    <h1>Welcome Admin</h1>
+    <p>Manage Your Student Easily</p>
+    </div>
+
+    <div class="home-cards">
+        <div class="student-card">
+            <a href="/add">
+                <h3>Add Student</h3>
+                <p>Add New Student details to the Student Management System</p>
+
+            </a>  
+        </div>
+
+        <div class="student-card">
+            <a href="/view">
+                <h3>View Student</h3>
+                <p>View,search,update and delete Student records Easily</p>
+
+            </a>
+
+        </div>
+
+    </div>
+</body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management - Home</title>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"/>
+  </head>
+
+  <body class="home-page">
+    {% include 'nav.html' %}
+
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
+      <div class="welcome-content">
+        <p class="welcome-label">ADMIN DASHBOARD</p>
+
+        <h1>
+          Welcome to<br />
+          <span>Student Management System</span>
+        </h1>
+
+        <p class="welcome-description">
+          Manage students, organize records and build a better learning
+          environment.
+        </p>
+
+        <a href="#management-features" class="explore-btn">
+          Explore Features →
+        </a>
+      </div>
+
+      <div class="welcome-illustration">
+        <span>🎓</span>
+        <span>📚</span>
+        <span>✏️</span>
+      </div>
+    </section>
+
+    <!-- Course Information & Recent Activity -->
+    <section class="dashboard-grid">
+      <!-- Course Information -->
+      <div class="dashboard-section course-section">
+        <div class="section-heading">
+          <h2>🎓 Course Information</h2>
+          <p>Manage and monitor the courses available in the system.</p>
+        </div>
+
+        <div class="course-grid">
+          <div class="course-card">
+            <span class="course-icon">🐍</span>
+            <h3>
+                <a href="{{ url_for('course', course='Python Full Stack') }}">
+                     Python Full Stack
+                </a>
+
+                <!-- <a href="/view/Python Full Stack">Python Full Stack</a> -->
+
+            </h3>
+            <p class="course-technologies">
+              Python, Flask, Django, SQL, HTML, CSS, JavaScript
+            </p>
+
+            <div class="course-stats">
+              <div class="course-stat">
+                <h4 class="student-count">{{course_count.get('Python Full Stack',0)}} </h4>
+                <p class="student-label">Total Enrolled Students</p>
+              </div>
+
+              <div class="course-stat">
+                <h4 class="student-count">{{active_count.get('Python Full Stack',0)}} </h4>
+                <p class="student-label">Active Students</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <span class="course-icon">☕</span>
+            <h3><a href="{{url_for('course',course='Java Full Stack')}}">Java Full Stack</a></h3>
+            <p class="course-technologies">
+              Java, Spring Boot, SQL, HTML, CSS, JavaScript
+            </p>
+            <div class="course-stats">
+              <div class="course-stat">
+                <h4 class="student-count">{{course_count.get('Java Full Stack',0)}} </h4>
+                <p class="student-label">Total Enrolled Students</p>
+              </div>
+
+              <div class="course-stat">
+                <h4 class="student-count">{{active_count.get('Java Full Stack',0)}} </h4>
+                <p class="student-label">Active Students</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <span class="course-icon">⚛️</span>
+            <h3><a href="{{url_for('course',course='MERN Stack')}}">MERN Stack</a></h3>
+            <p class="course-technologies">MongoDB, Express, React, Node.js</p>
+            <div class="course-stats">
+              <div class="course-stat">
+                <h4 class="student-count">{{course_count.get('MERN Stack',0)}} </h4>
+                <p class="student-label">Total Enrolled Students</p>
+              </div>
+
+              <div class="course-stat">
+                <h4 class="student-count">{{active_count.get('MERN Stack',0)}} </h4>
+                <p class="student-label">Active Students</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <span class="course-icon">🌐</span>
+            <h3><a href="{{url_for('course',course='Web Development')}}">Web Development </a></h3>
+            <p class="course-technologies">
+              HTML, CSS, JavaScript, Bootstrap
+            </p>
+            <div class="course-stats">
+              <div class="course-stat">
+                <h4 class="student-count">{{course_count.get('Web Development',0)}} </h4>
+                <p class="student-label">Total Enrolled Students</p>
+              </div>
+
+              <div class="course-stat">
+                <h4 class="student-count">{{active_count.get('Web Development',0)}} </h4>
+                <p class="student-label">Active Students</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card">
+            <span class="course-icon">🧪</span>
+            <h3><a href="{{url_for('course',course='Software Testing')}}">Software Testing</a></h3>
+            <p class="course-technologies">
+              Manual Testing, Selenium, Python, SQL
+            </p>
+            <div class="course-stats">
+              <div class="course-stat">
+                <h4 class="student-count">{{course_count.get("Software Testing",0)}}</h4>
+                <p class="student-label">Total Enrolled Students</p>
+              </div>
+
+              <div class="course-stat">
+                <h4 class="student-count">{{active_count.get('Software Testing',0)}} </h4>
+                <p class="student-label">Active Students</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="dashboard-section activity-section">
+        <div class="section-heading">
+          <h2>🕒 Recent Activity</h2>
+          <p>Latest updates from student records.</p>
+        </div>
+
+        <div class="activity-empty">
+          <span>📋</span>
+          <h3>No Recent Activity</h3>
+          <p>
+            Student activities will appear here when records are added or
+            updated.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Management Features -->
+    <section
+      class="dashboard-section features-section"
+      id="management-features"
+    >
+      <div class="section-heading">
+        <h2>⭐ Student Management Features</h2>
+      </div>
+
+      <div class="features-grid">
+
+    <a href="{{url_for('student_id_list')}}" class="feature-card id-card-link">
+        <span>🪪</span>
+        <h3>ID Card Generation</h3>
+        <p>Generate student identity cards.</p>
+    </a>
+
+    <a href="{{url_for('student_profile_list')}}" class="feature-card">
+    <span>👤</span>
+    <h3>Student Profiles</h3>
+    <p>Manage individual student profiles.</p>
+    </a>
+
+    <a href="/view" class="feature-link">
+    <div class="feature-card">
+        <span>🔍</span>
+        <h3>Search & Filter</h3>
+        <p>Find student records easily.</p>
+    </div>
+   </a>
+
+    <a href="/export_records" class="feature-link">
+    <div class="feature-card">
+        <span>📄</span>
+        <h3>Export Records</h3>
+        <p>Generate and download student records as PDF reports.</p>
+    </div>
+    </a>
+
+    <a href="/view" class="feature-link">
+    <div class="feature-card">
+        <span>✅</span>
+        <h3>Student Status</h3>
+        <p>Manage student status.</p>
+    </div>
+</a>
+</div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+      <p>
+        © 2026 Student Management System
+        <span>|</span>
+        Built with using Python & Flask
+      </p>
+    </footer>
+  </body>
+</html>

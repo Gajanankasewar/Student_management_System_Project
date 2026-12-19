@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Id card</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    </head>
+<body class="main-id-page">
+    {% include 'nav.html' %}
+    <div class="container">
+        <div class="student-id-card">
+            <h5>Fortune Cloud Technologies</h4>
+            <h6>Student Id card</h6>
+
+            
+            
+<section>
+    <div class="student-info">
+
+        <div class="photo-section">
+            {% if data[9] %}
+                <img class="student-photo"
+                     src="{{ url_for('static', filename='images/' + data[9]) }}"
+                     alt="Student Photo">
+            {% else %}
+                <div class="student-photo"></div>
+            {% endif %}
+        </div>
+
+        <div class="details-section">
+            <p><strong>Student Id:</strong> {{data[0]}}</p>
+            <p><strong>Student Name:</strong> {{data[1]}}</p>
+            <p><strong>Course:</strong> {{data[6]}}</p>
+            <p><strong>Contact Number:</strong> {{data[3]}}</p>
+        </div>
+
+    </div>
+</section>
+
+
+                </div>
+
+        <div class="d-flex flex-column align-items-center gap-2 mt-3">
+
+            <button class="btn btn-primary print-btn" onclick="window.print()">
+                Print ID Card
+            </button>
+            <br>
+
+            <a href="{{url_for('home')}}" class="btn btn-secondary print-btn">
+                Back To Dashboard
+            </a>
+
+        </div>
+
+    </div>
+</body>
+</html>
