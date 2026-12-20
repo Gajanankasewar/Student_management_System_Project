@@ -327,6 +327,7 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from io import BytesIO
+from reportlab.lib.utils import ImageReader
 
 @app.route("/generate_student_pdf", methods=["POST", "GET"])
 def generate_student_pdf():
@@ -367,6 +368,23 @@ def generate_student_pdf():
 
         pdf.setStrokeColor(HexColor("#B6C9BE"))
         pdf.line(50, 685, 545, 685)
+
+
+    # Student Photo
+
+    if data[9]:
+        photo_path = os.path.join(app.root_path, "static", "images", data[9])
+
+    if os.path.exists(photo_path):
+        pdf.drawImage(
+            photo_path,
+            430, 550,
+            width=90,
+            height=110,
+            preserveAspectRatio=True,
+            mask='auto'
+        )
+
 
         # Personal Details
         details = [
@@ -453,6 +471,35 @@ def std_account():
     con.close()
 
 std_account()
+
+
+@app.route("/student_registration",methods=["GET","POST"])
+def student_registration():
+        if request.method=="POST":
+            id=request.form["id"]
+            em=request.form["email"]
+            ps=request.form["password"]
+            confirm_password=request.form["confirm_password"]
+
+            con=sq.connect("our_student.db")
+            cur=con.cursor()
+            cur.execute("select * from student where id=?",[id])
+            data=cur.fetchone()
+            if data:
+               if em==data[2]:
+                return "Student ID and Email Matched"
+               else:
+                return "Student ID Does Not Matched"
+
+            if ps == confirm_password:
+                return "Password matched"
+            else:
+                return "Password does not match"
+            
+        return render_template("stud_registration.html")
+        
+                
+
 
 
 if __name__=="__main__":
