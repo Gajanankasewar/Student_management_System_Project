@@ -577,6 +577,16 @@ border-radius: 8px;
     color: inherit;
 }
 
+#stud_reg{
+    margin-top: 40px;
+    padding: 30px;
+    border: 2px solid purple;
+    height: 320px;
+    width: 300px;
+    border-radius: 10px;
+    
+}
+
 
 
 

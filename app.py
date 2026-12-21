@@ -9,6 +9,8 @@ from io import BytesIO
 from werkzeug.utils import secure_filename
 import os
 
+from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash
 
 
 @app.route("/",methods=["GET","POST"])
@@ -485,22 +487,71 @@ def student_registration():
             cur=con.cursor()
             cur.execute("select * from student where id=?",[id])
             data=cur.fetchone()
+            
             if data:
-               if em==data[2]:
-                return "Student ID and Email Matched"
-               else:
-                return "Student ID Does Not Matched"
+                if em == data[2]:
+                    if ps == confirm_password:
+                        cur.execute("select * from std_account where std_id=?",[id])
+                        account=cur.fetchone()
 
-            if ps == confirm_password:
-                return "Password matched"
+                        if account:
+                            result="Account already Registered"
+                        else:
+                            result="You can create Your Account"
+                            hashed_password = generate_password_hash(ps)
+
+                            cur.execute("INSERT INTO std_account(std_id, password) VALUES(?, ?)", [id, hashed_password])
+
+                            con.commit()
+
+                            result = "Account Created Successfully"
+                    else:
+                        result="password does not match"
+
+
+                else:
+                    result="Student ID and Email do not match"
             else:
-                return "Password does not match"
+                result="student ID does Not Exists"
+
+            con.close()
+            return result
             
         return render_template("stud_registration.html")
         
                 
+@app.route("/student_login",methods=["GET","POST"])
+def student_login():
+    if request.method=="POST":
+        id=request.form["id"]
+        em=request.form["email"]
+        ps=request.form["password"]
 
+        con=sq.connect("our_student.db")
+        cur=con.cursor()
+        cur.execute("select * from student where id=? and email=?",[id,em])
+        data=cur.fetchone()
 
+        if data:
+            cur.execute("select * from std_account where std_id=?",[id])
+            account=cur.fetchone()
+
+            if account:
+                if check_password_hash(account[1], ps):
+                    session["student"] = id
+
+                    result="LOGIN SUCCESSFULLY"
+                else:
+                    result="Incorrect Password"
+            else:
+                result="Account Not Registered"
+
+        else:
+            result="student Id or Email is Incorrect"
+        con.commit()
+        con.close()
+        return result
+    return render_template("student_login.html")
 
 if __name__=="__main__":
     app.run(debug=True)
