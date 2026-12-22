@@ -41,7 +41,7 @@
 </section>
 
 
-                </div>
+    </div>
 
         <div class="d-flex flex-column align-items-center gap-2 mt-3">
 
@@ -50,9 +50,15 @@
             </button>
             <br>
 
-            <a href="{{url_for('home')}}" class="btn btn-secondary print-btn">
+            {% if student_view %}
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary print-btn">
                 Back To Dashboard
             </a>
+            {% else %}
+            <a href="{{ url_for('home') }}" class="btn btn-secondary print-btn">
+            Back To Dashboard
+            </a>
+            {% endif %}
 
         </div>
 

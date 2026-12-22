@@ -540,7 +540,7 @@ def student_login():
                 if check_password_hash(account[1], ps):
                     session["student"] = id
 
-                    result="LOGIN SUCCESSFULLY"
+                    return redirect(url_for("student_dashboard"))
                 else:
                     result="Incorrect Password"
             else:
@@ -552,6 +552,115 @@ def student_login():
         con.close()
         return result
     return render_template("student_login.html")
+
+
+
+
+#student access
+@app.route("/student_dashboard")
+def student_dashboard():
+    
+        if "student" in session:
+            return render_template("student_dashboard.html")
+        else:
+          return redirect(url_for("student_login"))
+
+
+
+@app.route("/my_profile")
+def my_profile():
+
+    if "student" in session:
+
+        student_id = session["student"]
+
+        con = sq.connect("our_student.db")
+        cur = con.cursor()
+
+        cur.execute("select * from student where id=?", [student_id])
+        data = cur.fetchone()
+
+        con.close()
+
+        return render_template("student_profile.html", data=data, student_view=True)
+    else:
+        return redirect(url_for("student_login"))
+
+
+
+@app.route("/my_id_card")
+def my_id_card():
+
+    if "student" in session:
+
+        student_id = session["student"]
+
+        con = sq.connect("our_student.db")
+        cur = con.cursor()
+
+        cur.execute("select * from student where id=?", [student_id])
+        data = cur.fetchone()
+
+        con.close()
+
+        return render_template("idcard.html", data=data, student_view=True)
+
+    else:
+        return redirect(url_for("student_login"))
+
+
+
+
+@app.route("/my_course")
+def my_course():
+
+    if "student" in session:
+
+        student_id = session["student"]
+
+        con = sq.connect("our_student.db")
+        cur = con.cursor()
+
+        cur.execute("select * from student where id=?", [student_id])
+        data = cur.fetchone()
+
+        con.close()
+
+        return render_template("my_course.html", data=data)
+
+    else:
+        return redirect(url_for("student_login"))
+
+
+@app.route("/student_logout")
+def student_logout():
+
+    session.pop("student", None)
+
+    return redirect(url_for("student_login"))
+
+
+@app.route("/forgot_student_id", methods=["GET", "POST"])
+def forgot_student_id():
+
+    if request.method == "POST":
+
+        em = request.form["email"]
+
+        con = sq.connect("our_student.db")
+        cur = con.cursor()
+
+        cur.execute("select id from student where email=?", [em])
+        data = cur.fetchone()
+
+        con.close()
+
+        if data:
+            return render_template("forgot_student_id.html", student_id=data[0])
+        else:
+            return "Email ID Not Found"
+
+    return render_template("forgot_student_id.html")
 
 if __name__=="__main__":
     app.run(debug=True)

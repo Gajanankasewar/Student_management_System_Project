@@ -86,10 +86,18 @@
             </div>
 
             <div class="text-center mt-4">
-                <a href="/student_profile_list" class="btn btn-primary">
-                    ← Back to Students
-                </a>
-            </div>
+
+    {% if student_view %}
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-primary">
+            Back to Dashboard
+        </a>
+    {% else %}
+        <a href="/student_profile_list" class="btn btn-primary">
+            Back to Students
+        </a>
+    {% endif %}
+
+</div>
 
         </div>
     </div>

@@ -3,13 +3,21 @@
 }
 
 .login-page {
-    background:linear-gradient(135deg, #EDE4F7,#D8C5FB);
+    background: linear-gradient(135deg, #EDE4F7, #D8C5FB);
     min-height: 100vh;
     margin: 0;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     font-family: Arial, sans-serif;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 540px;
+    text-align: center;
+    padding: 20px;
+    margin: auto;
 }
 
 .login-form {
@@ -577,15 +585,95 @@ border-radius: 8px;
     color: inherit;
 }
 
-#stud_reg{
-    margin-top: 40px;
-    padding: 30px;
-    border: 2px solid purple;
-    height: 320px;
-    width: 300px;
-    border-radius: 10px;
-    
+
+/* Student Registration Page */
+
+.student-reg-page {
+    background-color: #EDE4F7;
+    min-height: 100vh;
 }
+
+.registration-card {
+    max-width: 450px;
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(50, 16, 92, 0.15);
+}
+
+.registration-heading {
+    color: #32105C;
+    font-weight: 700;
+}
+
+.registration-card .form-control {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.registration-card .form-control:focus {
+    border-color: #7041A6;
+    box-shadow: 0 0 0 0.2rem rgba(112, 65, 166, 0.15);
+}
+
+.registration-btn {
+    background-color: #7041A6;
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.registration-btn:hover {
+    background-color: #32105C;
+    color: white;
+}
+
+
+
+/* Student Login Page */
+
+body {
+    background-color: #EDE4F7;
+    min-height: 100vh;
+}
+
+.login-card {
+    max-width: 430px;
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(50, 16, 92, 0.15);
+}
+
+.login-heading {
+    color: #32105C;
+    font-weight: 700;
+}
+
+.form-control {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: #7041A6;
+    box-shadow: 0 0 0 0.2rem rgba(112, 65, 166, 0.15);
+}
+
+.login-btn {
+    background-color: #7041A6;
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.login-btn:hover {
+    background-color: #32105C;
+    color: white;
+}
+
 
 
 
