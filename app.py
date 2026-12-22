@@ -610,7 +610,6 @@ def my_id_card():
 
 
 
-
 @app.route("/my_course")
 def my_course():
 
@@ -630,6 +629,36 @@ def my_course():
 
     else:
         return redirect(url_for("student_login"))
+
+
+@app.route("/change_password", methods=["GET", "POST"])
+def change_password():
+    if "student" in session:
+        result = ""
+
+        if request.method == "POST":
+            old = request.form["old_password"]
+            new = request.form["new_password"]
+
+            con = sq.connect("our_student.db")
+            cur = con.cursor()
+
+            cur.execute("select password from std_account where std_id=?", [session["student"]])
+            data = cur.fetchone()
+
+            if check_password_hash(data[0], old):
+                cur.execute("update std_account set password=? where std_id=?",
+                            [generate_password_hash(new), session["student"]])
+                con.commit()
+                result = "Password Changed Successfully!"
+            else:
+                result = "Old Password is Incorrect"
+
+            con.close()
+
+        return render_template("change_password.html", result=result)
+
+    return redirect(url_for("student_login"))
 
 
 @app.route("/student_logout")
